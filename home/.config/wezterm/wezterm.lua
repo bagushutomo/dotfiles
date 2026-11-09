@@ -2,13 +2,43 @@ local wezterm = require("wezterm")
 
 local config = wezterm.config_builder()
 
+local is_windows = wezterm.target_triple:find("windows") ~= nil
+local is_mac = wezterm.target_triple:find("darwin") ~= nil
+
 config.color_scheme = "rose-pine-moon"
 config.font = wezterm.font("Hack Nerd Font")
-config.font_size = 15.0
 config.window_background_opacity = 0.8
-config.macos_window_background_blur = 50
-config.hide_tab_bar_if_only_one_tab = true
-config.window_decorations = "RESIZE"
+
+if is_mac then
+	config.font_size = 15.0
+	config.macos_window_background_blur = 50
+	config.window_decorations = "RESIZE"
+	config.hide_tab_bar_if_only_one_tab = true
+elseif is_windows then
+	config.font_size = 12
+	config.default_domain = "WSL:Ubuntu-24.04" -- match the name from `wsl -l -v`
+	config.win32_system_backdrop = "Acrylic"
+	-- Keep min/max/close in the tab bar, and keep the bar visible so the window can be dragged.
+	config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
+	config.hide_tab_bar_if_only_one_tab = true
+
+	-- Start new WSL tabs in the Linux home, not /mnt/c/Users/...
+	local wsl_domains = wezterm.default_wsl_domains()
+	for _, dom in ipairs(wsl_domains) do
+		dom.default_cwd = "~"
+	end
+	config.wsl_domains = wsl_domains
+
+	-- Hold Ctrl+Shift and left-drag anywhere in the window to move it
+	config.mouse_bindings = {
+		{
+			event = { Drag = { streak = 1, button = "Left" } },
+			mods = "CTRL|SHIFT",
+			action = wezterm.action.StartWindowDrag,
+		},
+	}
+end
+
 
 -- Dim unfocused windows so the focused one is obvious at a glance.
 local UNFOCUSED_FOREGROUND_TEXT_HSB = { hue = 1.0, saturation = 0.25, brightness = 0.45 }
