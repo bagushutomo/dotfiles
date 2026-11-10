@@ -1,7 +1,7 @@
 local wezterm = require("wezterm")
 
 local config = wezterm.config_builder()
-
+local act = wezterm.action
 local is_windows = wezterm.target_triple:find("windows") ~= nil
 local is_mac = wezterm.target_triple:find("darwin") ~= nil
 
@@ -15,8 +15,8 @@ if is_mac then
 	config.window_decorations = "RESIZE"
 	config.hide_tab_bar_if_only_one_tab = true
 elseif is_windows then
-	config.font_size = 12
-	config.default_domain = "WSL:Ubuntu-24.04" -- match the name from `wsl -l -v`
+	config.font_size = 10
+	config.default_domain = "WSL:sandbox" -- match the name from `wsl -l -v`
 	config.win32_system_backdrop = "Acrylic"
 	-- Keep min/max/close in the tab bar, and keep the bar visible so the window can be dragged.
 	config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
@@ -47,7 +47,6 @@ elseif is_windows then
 			end),
 		},
 	}
-
 	config.mouse_bindings = {
 		-- Ctrl + left-drag moves the window (normal shell)
 		{
