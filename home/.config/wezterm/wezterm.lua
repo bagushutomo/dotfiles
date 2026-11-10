@@ -29,12 +29,44 @@ elseif is_windows then
 	end
 	config.wsl_domains = wsl_domains
 
-	-- Hold Ctrl+Shift and left-drag anywhere in the window to move it
+	config.keys = {
+		-- Ctrl+V pastes from the Windows clipboard
+		{ key = "v", mods = "CTRL", action = act.PasteFrom("Clipboard") },
+		-- Ctrl+C copies if text is selected, otherwise sends a normal Ctrl+C (interrupt)
+		{
+			key = "c",
+			mods = "CTRL",
+			action = wezterm.action_callback(function(window, pane)
+				local sel = window:get_selection_text_for_pane(pane)
+				if sel and sel ~= "" then
+					window:perform_action(act.CopyTo("Clipboard"), pane)
+					window:perform_action(act.ClearSelection, pane)
+				else
+					window:perform_action(act.SendKey({ key = "c", mods = "CTRL" }), pane)
+				end
+			end),
+		},
+	}
+
 	config.mouse_bindings = {
+		-- Ctrl + left-drag moves the window (normal shell)
 		{
 			event = { Drag = { streak = 1, button = "Left" } },
-			mods = "CTRL|SHIFT",
-			action = wezterm.action.StartWindowDrag,
+			mods = "CTRL",
+			action = act.StartWindowDrag,
+		},
+		-- Same, but while an app like Herdr has captured the mouse
+		{
+			event = { Drag = { streak = 1, button = "Left" } },
+			mods = "CTRL",
+			mouse_reporting = true,
+			action = act.StartWindowDrag,
+		},
+		-- Right-click pastes (inside Herdr: Shift+right-click)
+		{
+			event = { Down = { streak = 1, button = "Right" } },
+			mods = "NONE",
+			action = act.PasteFrom("Clipboard"),
 		},
 	}
 end
