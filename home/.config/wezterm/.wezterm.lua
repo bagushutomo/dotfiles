@@ -1,7 +1,7 @@
 local wezterm = require("wezterm")
 
 local config = wezterm.config_builder()
-
+local act = wezterm.action
 local is_windows = wezterm.target_triple:find("windows") ~= nil
 local is_mac = wezterm.target_triple:find("darwin") ~= nil
 
@@ -15,8 +15,8 @@ if is_mac then
 	config.window_decorations = "RESIZE"
 	config.hide_tab_bar_if_only_one_tab = true
 elseif is_windows then
-	config.font_size = 12
-	config.default_domain = "WSL:Ubuntu-24.04" -- match the name from `wsl -l -v`
+	config.font_size = 10
+	config.default_domain = "WSL:sandbox" -- match the name from `wsl -l -v`
 	config.win32_system_backdrop = "Acrylic"
 	-- Keep min/max/close in the tab bar, and keep the bar visible so the window can be dragged.
 	config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
@@ -29,12 +29,43 @@ elseif is_windows then
 	end
 	config.wsl_domains = wsl_domains
 
-	-- Hold Ctrl+Shift and left-drag anywhere in the window to move it
+	config.keys = {
+		-- Ctrl+V pastes from the Windows clipboard
+		{ key = "v", mods = "CTRL", action = act.PasteFrom("Clipboard") },
+		-- Ctrl+C copies if text is selected, otherwise sends a normal Ctrl+C (interrupt)
+		{
+			key = "c",
+			mods = "CTRL",
+			action = wezterm.action_callback(function(window, pane)
+				local sel = window:get_selection_text_for_pane(pane)
+				if sel and sel ~= "" then
+					window:perform_action(act.CopyTo("Clipboard"), pane)
+					window:perform_action(act.ClearSelection, pane)
+				else
+					window:perform_action(act.SendKey({ key = "c", mods = "CTRL" }), pane)
+				end
+			end),
+		},
+	}
 	config.mouse_bindings = {
+		-- Ctrl + left-drag moves the window (normal shell)
 		{
 			event = { Drag = { streak = 1, button = "Left" } },
-			mods = "CTRL|SHIFT",
-			action = wezterm.action.StartWindowDrag,
+			mods = "CTRL",
+			action = act.StartWindowDrag,
+		},
+		-- Same, but while an app like Herdr has captured the mouse
+		{
+			event = { Drag = { streak = 1, button = "Left" } },
+			mods = "CTRL",
+			mouse_reporting = true,
+			action = act.StartWindowDrag,
+		},
+		-- Right-click pastes (inside Herdr: Shift+right-click)
+		{
+			event = { Down = { streak = 1, button = "Right" } },
+			mods = "NONE",
+			action = act.PasteFrom("Clipboard"),
 		},
 	}
 end

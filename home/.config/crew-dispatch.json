@@ -1,0 +1,60 @@
+{
+  "rules": [
+	{
+		"when": "The task requires generating images: creating, rendering, or producing image files",
+		"use": [
+			{
+				"harness": "codex",
+				"model": "gpt-5.6-sol"
+			}
+		]
+	},
+	{
+		"when": "The task is technical, product design, architecture, or planning work that is genuinely very difficult",
+		"use": [
+			{
+				"harness": "pi",
+				"model": "kimi-coding/k3",
+				"effort": "max"
+			},
+			{
+				"harness": "pi",
+				"model": "openai-codex/gpt-6-astra",
+				"effort": "xhigh"
+			},
+			{
+				"harness": "claude",
+				"model": "fable",
+				"effort": "high"
+			}
+		],
+		"why": "Requires the captain's explicit approval before dispatch"
+	},
+	{
+		"when": "The task is a simple bug fix whose root cause and expected behaviour are already well defined",
+		"use": [
+			{
+				"harness": "pi",
+				"model": "openai-codex/gpt-5.6-luna",
+				"effort": "high"
+			},
+			{
+				"harness": "claude",
+				"model": "sonnet",
+				"effort": "high"
+			}
+		],
+		"why": "Use more efficient models for well defined work"
+	}
+  ],
+  "default": [
+	{
+		"harness": "codex",
+		"model": "gpt-5.6-sol"
+	},
+	{
+    	"harness": "claude",
+    	"provider": "opus"
+  	}
+  ]
+}
