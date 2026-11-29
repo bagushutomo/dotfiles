@@ -1,9 +1,9 @@
-{ ... };
+{ pkgs }:
 
-{
-	nix.enable = false;
-	nixpkgs.config.allowUnfree = true;
+pkgs.buildEnv {
+	name = "ocean";
 
-	system.primaryUser = "ocean";
-	system.stateVersion = 6;
+	paths = with pkgs; [
+		git
+	];
 }
