@@ -1,15 +1,14 @@
 {
-  description = "Bagushutomo dotfiles";
+	description = "Bagushutomo dotfiles";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-  };
+	inputs = {
+		inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+	};
 
-  outputs = { self, nixpkgs, ... }@inputs: {
-    nixosConfigurations."ocean" = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [./configuration.nix];
-    };
-  };
+	outputs = { self, nixpkgs, ... }@inputs: {
+		nixosConfigurations."ocean" = nixpkgs.lib.nixosSystem {
+			system = "x86_64-linux";
+			modules = [./configuration.nix];
+		}
+	}
 }
