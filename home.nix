@@ -33,6 +33,7 @@ in
   };
   home.sessionPath = [
     "$HOME/.local/bin"
+	"${winHome}/AppData/Local/Programs/Microsoft VS Code/bin"
   ];
 
   # ---------------------------------------------------------------------------
