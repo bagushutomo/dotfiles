@@ -99,13 +99,12 @@ if have starship; then skip starship; else
 fi
 STARSHIP_TOML="$DIR/home/.config/starship.toml"
 if [ ! -s "$STARSHIP_TOML" ]; then
-  starship preset nerd-font-symbols -o "$STARSHIP_TOML"
-  cat >> "$STARSHIP_TOML" <<'EOF'
-
-# Don't hang on slow folders like /mnt/e
-command_timeout = 1000
-scan_timeout = 30
-EOF
+  # Top-level keys must come before the preset's [sections], or TOML assigns
+  # them to the last section ([zig]) and starship rejects them.
+  {
+    printf '# Don'\''t hang on slow folders like /mnt/e\ncommand_timeout = 1000\nscan_timeout = 30\n\n'
+    starship preset nerd-font-symbols
+  } > "$STARSHIP_TOML"
   echo "    generated home/.config/starship.toml - commit it so the next machine reuses it"
 else
   echo "    home/.config/starship.toml already in repo"
