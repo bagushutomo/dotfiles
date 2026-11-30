@@ -16,6 +16,7 @@ My personal WSL dev setup, managed with Determinate Nix and Home Manager. One re
 ```sh
 git clone https://github.com/<you>/dotfiles.git ~/dotfiles
 cd ~/dotfiles
+chmod +x bootstrap.sh rebuild.sh scripts/*.sh
 ./bootstrap.sh
 ```
 
