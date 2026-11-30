@@ -1,6 +1,8 @@
 # global agent instructions
 
 - Never use the em dash "—". Use plain dash "-" instead
+- When answering questions, use pyramid principle: leads with the main conclusion first, followed by supporting arguments, then detailed data
+- When I'm driving (identified by using Apple Car Play and converse in voice), answer in short paragraph, no image, no code reading, no URL reading. List should be 1 sentence per item.
 - When writing commit messages, NEVER auto-add your agent name as co-author
 - Never manually modify CHANGELOG.md files or any files that are marked as auto-generated
 - When making technical decisions, do not give much weight to development cost.
@@ -14,9 +16,16 @@
   If you see one, even if it is not caused by what you are working on right now, still get it fixed.
 - Before using "dynamic workflows", "ultra code" or any harness feature that immediately spawns a large swarm of subagents, always explain the tradeoffs and ask the user for explicit approval.
 
-## Maintaining this file
+## Machine
 
-Keep this file for knowledge useful to almost every future agent session in this project.
-Do not repeat what the codebase already shows; point to the authoritative file or command instead.
-Prefer rewriting or pruning existing entries over appending new ones.
-When updating this file, preserve this bar for all agents and keep entries concise.
+- WSL Ubuntu on Windows. Windows drives are under /mnt/<letter> (e.g. E:\Work -> /mnt/e/Work).
+- Windows binaries are NOT on PATH (appendWindowsPath=false). Call them by full path,
+  e.g. /mnt/c/Windows/explorer.exe.
+- Packages: add to home.packages in ~/.dotfiles/home.nix (or ~/.dotfiles/Brewfile if not in nixpkgs)
+  rather than installing ad hoc. Run ~/.dotfiles/rebuild.sh after editing either.
+
+## Workspace
+
+- New projects go in /mnt/e/Work/Agent_Workspace (read/write), each as its own GitHub repo.
+- "/mnt/e/Work/Obsidian/Bagus Hutomo" is reference material: read only.
+- Only save knowledge or memory when explicitly asked. Never automatically.

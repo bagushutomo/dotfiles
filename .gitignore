@@ -1,0 +1,19 @@
+# herdr runtime artifacts (regenerated at runtime; never commit)
+home/.config/herdr/*.log
+home/.config/herdr/session.json
+home/.config/herdr/*.sock
+
+# nix build output
+result
+result-*
+
+# Pi credentials, runtime state and Home Manager adoption backups stay local
+/home/.pi/agent/auth.json
+/home/.pi/agent/**/*.backup
+
+# no-mistakes local validation state
+.no-mistakes/
+
+# Windows / editor noise
+*:Zone.Identifier
+Thumbs.db
