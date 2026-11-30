@@ -17,7 +17,7 @@
     let
       # ---- The lines to change for a different machine ---------------------
       # bootstrap.sh checks `user` against `whoami` and `host` against `hostname`.
-      user = "bagushutomo";
+      user = "ocean";
       host = "ocean";
       # Windows profile folder, seen from WSL. WezTerm runs on Windows and reads
       # its config from here, so home.nix copies wezterm.lua into it.
